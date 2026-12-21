@@ -1,0 +1,667 @@
+<t t-name="website.testant">
+    <t t-call="website.layout">
+        <div id="wrap" class="oe_structure oe_empty">
+<style type="text/css">
+/*<![CDATA[*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+.ant-app{--navy:#003366;--navy-d:#00264d;--blue:#0b5cab;--bg:#f2f4f8;--card:#fff;--ink:#17233a;--muted:#475467;--line:#d9dfe8;--ok:#1b8a3a;--ok-bg:#e6f5ea;--warn:#f2a900;--warn-bg:#fff5d6;--warn-ink:#6b4a00;--bad:#c9302c;--bad-bg:#fdeaea;
+font-family:'Inter','Roboto',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+.ant-app *,.ant-app *::before,.ant-app *::after{box-sizing:border-box}
+.ant-app button,.ant-app input,.ant-app select{font-family:inherit;font-size:1rem}
+.ant-app h1,.ant-app h2,.ant-app h3,.ant-app p{margin:0}
+.ant-app :focus-visible{outline:3px solid #7fb2ee;outline-offset:2px}
+.ant-top{background:var(--navy);color:#fff;border-bottom:4px solid var(--warn)}
+.ant-top-in{max-width:880px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.ant-logo{width:46px;height:46px;border-radius:10px;background:#fff;color:var(--navy);font-weight:700;letter-spacing:.5px;display:grid;place-items:center;font-size:1.05rem;flex:none}
+.ant-brand strong{display:block;font-size:1.05rem;font-weight:600}
+.ant-brand span{font-size:.95rem;opacity:.92}
+.ant-shell{max-width:880px;margin:0 auto;padding:28px 20px 48px}
+.ant-title{font-size:1.6rem;font-weight:700;color:var(--navy);margin-bottom:4px}
+.ant-sub{color:var(--muted);margin-bottom:24px}
+.ant-stepper{list-style:none;margin:0 0 22px;padding:0;display:flex}
+.ant-stepper li{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;font-size:.95rem;font-weight:500;color:var(--muted)}
+.ant-stepper li::before{content:"";position:absolute;top:17px;left:-50%;width:100%;height:4px;background:var(--line);z-index:0;border-radius:2px}
+.ant-stepper li:first-child::before{display:none}
+.ant-stepper li.done::before,.ant-stepper li.active::before{background:var(--navy)}
+.ant-dot{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;background:#fff;border:3px solid var(--line);display:grid;place-items:center;font-weight:700;color:var(--muted);transition:all .25s}
+.ant-stepper li.active .ant-dot{border-color:var(--navy);background:var(--navy);color:#fff;box-shadow:0 0 0 5px rgba(0,51,102,.15)}
+.ant-stepper li.done .ant-dot{border-color:var(--navy);background:var(--navy);color:#fff}
+.ant-stepper li.active,.ant-stepper li.done{color:var(--navy)}
+.ant-stepper li.active{font-weight:700}
+.ant-card{background:var(--card);border-radius:16px;box-shadow:0 1px 2px rgba(0,30,60,.06),0 12px 32px rgba(0,30,60,.08);padding:32px}
+.ant-step{display:none}
+.ant-step.is-active{display:block;animation:antIn .25s ease}
+@keyframes antIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ant-step h2{font-size:1.35rem;color:var(--navy);margin-bottom:6px;outline:none}
+.ant-lead{color:var(--muted);margin-bottom:24px}
+.ant-field{margin-bottom:20px}
+.ant-field label{display:block;font-weight:600;margin-bottom:8px}
+.ant-hint{font-size:.98rem;color:var(--muted);margin-top:6px;min-height:1.4em;line-height:1.4}
+.ant-hint.ok{color:#146c2e;font-weight:600}.ant-hint.bad{color:#a52420;font-weight:600}
+.ant-input,.ant-select{width:100%;height:52px;border:2px solid var(--line);border-radius:10px;padding:0 14px;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.ant-input:focus,.ant-select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(11,92,171,.15);outline:none}
+.ant-input.valid{border-color:var(--ok)}.ant-input.invalid{border-color:var(--bad)}
+.ant-input-wrap{position:relative}
+.ant-input-wrap .ant-input{padding-right:52px}
+.ant-ok{position:absolute;right:12px;top:50%;transform:translateY(-50%) scale(.5);opacity:0;width:30px;height:30px;border-radius:50%;background:var(--ok);display:grid;place-items:center;transition:all .25s}
+.ant-ok.show{opacity:1;transform:translateY(-50%) scale(1)}
+.ant-ok svg{width:18px;height:18px}
+.ant-input.big{height:64px;font-size:1.5rem;letter-spacing:.18em;font-weight:600;text-align:center}
+.ant-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ant-agencies{display:grid;gap:12px}
+.ant-ag{display:flex;align-items:center;gap:14px;border:2px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;background:#fff;text-align:left;width:100%;transition:border-color .15s,background .15s}
+.ant-ag:hover:not(:disabled){border-color:var(--blue)}
+.ant-ag[aria-checked="true"]{border-color:var(--navy);background:#f1f6fc;box-shadow:0 0 0 3px rgba(0,51,102,.12)}
+.ant-ag:disabled{cursor:not-allowed;opacity:.65;background:#f6f7f9}
+.ant-light{width:16px;height:16px;border-radius:50%;flex:none}
+.l-alta{background:var(--ok);box-shadow:0 0 0 5px var(--ok-bg)}.l-pocas{background:var(--warn);box-shadow:0 0 0 5px var(--warn-bg)}.l-sin{background:var(--bad);box-shadow:0 0 0 5px var(--bad-bg)}
+.ant-ag-main{flex:1;min-width:0}
+.ant-ag-main b{display:block;font-weight:600}
+.ant-ag-main small{color:var(--muted);font-size:.95rem}
+.ant-badge{font-size:.9rem;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.b-alta{background:var(--ok-bg);color:#0f4f21}.b-pocas{background:var(--warn-bg);color:#5c3f00}.b-sin{background:var(--bad-bg);color:#7d1a17}
+.ant-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.95rem;color:var(--muted);margin-top:12px}
+.ant-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.ant-label{font-weight:600;margin-bottom:10px}
+.ant-cal{border:2px solid var(--line);border-radius:12px;padding:14px;max-width:420px}
+.ant-cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ant-cal-head b{text-transform:capitalize;color:var(--navy)}
+.ant-nav{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--navy)}
+.ant-nav:disabled{opacity:.35;cursor:not-allowed}
+.ant-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.ant-wd{font-size:.9rem;font-weight:600;color:var(--muted);padding:4px 0}
+.ant-day{aspect-ratio:1;min-height:40px;border:0;border-radius:10px;background:#fff;color:var(--ink);font-weight:600;cursor:pointer;position:relative;transition:background .12s}
+.ant-day:hover:not(:disabled){background:#e8f0fa}
+.ant-day:disabled{background:#f1f2f4;color:#7d8795;cursor:not-allowed;font-weight:400;text-decoration:line-through}
+.ant-day.has::after{content:"";position:absolute;bottom:5px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%}
+.ant-day.d-alta::after{background:var(--ok)}.ant-day.d-pocas::after{background:var(--warn)}
+.ant-day.sel,.ant-day.sel:hover:not(:disabled){background:var(--navy);color:#fff}
+.ant-day.sel::after{background:#fff!important}
+.ant-day.blank{visibility:hidden}
+.ant-slots{margin-top:22px}
+.ant-slot-grp{margin-bottom:14px}
+
+.ant-slot-list{display:flex;flex-wrap:wrap;gap:8px}
+.ant-slot{min-width:84px;height:44px;border:2px solid var(--line);border-radius:10px;background:#fff;font-weight:600;color:var(--navy);cursor:pointer}
+.ant-slot:hover:not(:disabled){border-color:var(--blue)}
+.ant-slot:disabled{background:#f1f2f4;color:#7d8795;cursor:not-allowed;text-decoration:line-through;border-color:#f1f2f4}
+.ant-slot.sel{background:var(--navy);border-color:var(--navy);color:#fff}
+.ant-empty{background:#f6f8fb;border:2px dashed var(--line);border-radius:12px;padding:18px;color:var(--muted);max-width:420px}
+.ant-sum{background:#f1f6fc;border:1px solid #cfe0f3;border-radius:12px;padding:6px 18px;margin-bottom:26px}
+.ant-sum-row{display:flex;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid #dbe6f3}
+.ant-sum-row:last-child{border-bottom:0}
+.ant-sum-row span{flex:0 0 110px;color:var(--muted);font-size:1rem}
+.ant-sum-row b{flex:1;font-weight:600}
+.ant-link{background:none;border:0;color:var(--blue);font-weight:600;cursor:pointer;padding:6px;text-decoration:underline;font-size:1rem}
+.ant-actions{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.ant-btn{height:52px;padding:0 28px;border-radius:10px;font-weight:600;cursor:pointer;border:2px solid var(--navy);transition:background .15s,transform .05s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.ant-btn:active:not(:disabled){transform:translateY(1px)}
+.ant-btn.primary{background:var(--navy);color:#fff}
+.ant-btn.primary:hover:not(:disabled){background:var(--navy-d)}
+.ant-btn.ghost{background:#fff;color:var(--navy)}
+.ant-btn.ghost:hover{background:#eef3f9}
+.ant-btn:disabled{background:#c9d1dc;border-color:#c9d1dc;color:#fff;cursor:not-allowed}
+.ant-btn.ghost:disabled{background:#fff;color:#7d8795;border-color:var(--line)}
+.ant-btn.wide{min-width:220px}
+.ant-btn .spin{width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:antSpin .7s linear infinite}
+@keyframes antSpin{to{transform:rotate(360deg)}}
+.ant-success{text-align:center;padding:12px 0}
+.ant-check{width:112px;height:112px;margin:0 auto 20px;border-radius:50%;background:var(--ok);display:grid;place-items:center;animation:antPop .5s cubic-bezier(.2,1.4,.4,1)}
+.ant-check svg{width:60px;height:60px}
+@keyframes antPop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.ant-code{display:inline-block;margin:14px 0 6px;padding:10px 22px;border:2px dashed var(--navy);border-radius:10px;font-size:1.5rem;font-weight:700;letter-spacing:.12em;color:var(--navy)}
+.ant-success .ant-sum{text-align:left;max-width:520px;margin:22px auto}
+.ant-success .ant-actions{justify-content:center;flex-wrap:wrap;border:0;padding-top:0}
+.ant-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:18px}
+@media (max-width:640px){
+.ant-shell{padding:20px 14px 36px}.ant-card{padding:22px 18px;border-radius:14px}
+.ant-title{font-size:1.3rem}.ant-row{grid-template-columns:1fr}
+.ant-stepper li span.t{display:none}.ant-stepper li.active span.t{display:block;position:absolute;top:44px;white-space:nowrap}
+.ant-stepper{margin-bottom:44px}
+.ant-ag{flex-wrap:wrap}.ant-badge{margin-left:30px}
+.ant-actions{flex-direction:column-reverse}.ant-btn{width:100%}
+.ant-sum-row{flex-direction:column;gap:2px}.ant-sum-row span{flex:none}
+.ant-input.big{font-size:1.3rem}
+.ant-slot{min-width:92px;height:48px;font-size:1.05rem}
+.ant-day{aspect-ratio:auto;height:44px;min-height:0;font-size:1.05rem}
+.ant-cal{padding:10px}
+.ant-lead,.ant-sub{font-size:1.05rem}
+.ant-field label{font-size:1.05rem}
+.ant-stepper li.active span.t{font-size:1rem}
+.ant-chip{flex:1}
+}
+@media (prefers-reduced-motion:reduce){.ant-app *{animation:none!important;transition:none!important}}
+
+
+/* ---- Iteración v2: componentes nuevos ---- */
+/* Cambio 4: texto guía de la pantalla inicial */
+.ant-guide{display:flex;gap:12px;background:#eef5fc;border-left:5px solid var(--blue);border-radius:10px;padding:14px 16px;margin-bottom:22px;font-size:1rem;color:var(--ink)}
+.ant-guide svg{flex:none;margin-top:2px}
+.ant-guide b{color:var(--navy)}
+/* Cambio 2: validación descriptiva */
+.ant-input[aria-invalid="true"]{border-color:var(--bad);box-shadow:0 0 0 4px rgba(201,48,44,.12)}
+.ant-alert{background:var(--bad-bg);border:1px solid #f0bcba;border-left:5px solid var(--bad);color:#7d1a17;border-radius:10px;padding:12px 14px;margin-top:20px;font-weight:600;font-size:1rem}
+.ant-alert[hidden]{display:none}
+.ant-select[aria-invalid="true"]{border-color:var(--bad)}
+.ant-example{margin-top:10px;text-align:center}
+/* Cambio 3: filtros y bloques de horarios */
+.ant-filter{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:1rem;cursor:pointer;width:fit-content}
+.ant-filter input{width:22px;height:22px;accent-color:var(--navy)}
+.ant-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.ant-chip{height:44px;padding:0 14px;white-space:nowrap;border:2px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);font-weight:600;cursor:pointer}
+.ant-chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.ant-day-info{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:14px;font-size:1.02rem}
+.ant-slot-grp{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:#fbfcfe}
+.ant-slot-grp h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:1.05rem;color:var(--navy);font-weight:700;margin-bottom:10px}
+.ant-slot-grp h3 small{font-size:.92rem;font-weight:500;color:var(--muted)}
+.ant-slot-none{color:var(--muted);font-size:1rem}
+
+/*]]>*/
+</style>
+<div class="ant-app" id="antApp">
+  <header class="ant-top">
+    <div class="ant-top-in">
+      <div class="ant-logo" aria-hidden="true">ANT</div>
+      <div class="ant-brand">
+        <strong>Agencia Nacional de Tránsito</strong>
+        <span>Agendamiento de turnos · Licencias de conducir</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="ant-shell">
+    <h1 class="ant-title">Agenda tu turno</h1>
+    <p class="ant-sub">Completa 4 pasos cortos. Puedes volver atrás sin perder tus datos.</p>
+
+    <ol class="ant-stepper" id="antStepper" aria-label="Progreso">
+      <li data-s="1"><span class="ant-dot">1</span><span class="t">Identidad</span></li>
+      <li data-s="2"><span class="ant-dot">2</span><span class="t">Trámite</span></li>
+      <li data-s="3"><span class="ant-dot">3</span><span class="t">Fecha</span></li>
+      <li data-s="4"><span class="ant-dot">4</span><span class="t">Confirmación</span></li>
+    </ol>
+
+    <div class="ant-card">
+
+      <!-- PASO 1 -->
+      <section class="ant-step is-active" data-step="1">
+        <h2 tabindex="-1">¿Cuál es tu número de cédula?</h2>
+        <p class="ant-lead">Solo necesitamos este dato para empezar.</p>
+        <!-- Iteración v2, cambio 4: texto guía (Deferred Choices) -->
+        <div class="ant-guide">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b5cab" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.01"/></svg>
+          <p><b>¿Por qué solo pedimos la cédula?</b> Para que veas primero los turnos disponibles. El correo y el teléfono los pediremos al final, cuando ya tengas tu turno elegido.</p>
+        </div>
+        <div class="ant-field">
+          <label for="antCedula">Cédula de identidad</label>
+          <div class="ant-input-wrap">
+            <input class="ant-input big" id="antCedula" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="10 dígitos" aria-describedby="antCedulaHint"/>
+            <span class="ant-ok" id="antCedulaOk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          </div>
+          <p class="ant-hint" id="antCedulaHint" aria-live="polite">Escribe los 10 dígitos, sin guiones ni espacios.</p>
+          <p class="ant-example"><button type="button" class="ant-link" id="antExample">Usar una cédula de ejemplo para probar</button></p>
+        </div>
+        <div class="ant-actions">
+          <span></span>
+          <button type="button" class="ant-btn primary wide" id="antNext1">Continuar</button>
+        </div>
+      </section>
+
+      <!-- PASO 2 -->
+      <section class="ant-step" data-step="2">
+        <h2 tabindex="-1">¿Qué trámite necesitas y dónde?</h2>
+        <p class="ant-lead">Mira la disponibilidad de cada agencia antes de decidir.</p>
+        <div class="ant-field">
+          <label for="antTramite">Tipo de trámite</label>
+          <select class="ant-select" id="antTramite">
+            <option value="">Selecciona un trámite</option>
+            <option>Renovación de licencia</option>
+            <option>Licencia por primera vez</option>
+            <option>Duplicado de licencia</option>
+            <option>Canje de licencia extranjera</option>
+          </select>
+        </div>
+        <div class="ant-row">
+          <div class="ant-field">
+            <label for="antProv">Provincia</label>
+            <select class="ant-select" id="antProv"></select>
+          </div>
+          <div class="ant-field">
+            <label for="antCanton">Cantón</label>
+            <select class="ant-select" id="antCanton"></select>
+          </div>
+        </div>
+        <div class="ant-label" id="antAgLabel">Agencias en este cantón</div>
+        <!-- Iteración v2, cambio 3: filtro de agencias -->
+        <label class="ant-filter"><input type="checkbox" id="antSoloTurnos"/> Mostrar solo agencias con turnos</label>
+        <div class="ant-agencies" id="antAgencies" role="radiogroup" aria-labelledby="antAgLabel"></div>
+        <div class="ant-legend">
+          <span><i class="l-alta"></i>Alta disponibilidad</span>
+          <span><i class="l-pocas"></i>Pocos turnos</span>
+          <span><i class="l-sin"></i>Sin turnos</span>
+        </div>
+        <p class="ant-alert" id="antAlert2" role="alert" hidden="hidden"></p>
+        <div class="ant-actions">
+          <button type="button" class="ant-btn ghost" id="antBack2">Atrás</button>
+          <button type="button" class="ant-btn primary wide" id="antNext2">Continuar</button>
+        </div>
+      </section>
+
+      <!-- PASO 3 -->
+      <section class="ant-step" data-step="3">
+        <h2 tabindex="-1">Elige el día y la hora</h2>
+        <p class="ant-lead" id="antAgInfo">Los días en gris no están disponibles.</p>
+        <div class="ant-cal">
+          <div class="ant-cal-head">
+            <button type="button" class="ant-nav" id="antPrev" aria-label="Mes anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <b id="antMonth"></b>
+            <button type="button" class="ant-nav" id="antNextM" aria-label="Mes siguiente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+          <div class="ant-grid" id="antGrid"></div>
+        </div>
+        <div class="ant-legend">
+          <span><i class="l-alta"></i>Muchos turnos</span>
+          <span><i class="l-pocas"></i>Pocos turnos</span>
+        </div>
+        <div class="ant-slots" id="antSlots" aria-live="polite"></div>
+        <p class="ant-alert" id="antAlert3" role="alert" hidden="hidden"></p>
+        <div class="ant-actions">
+          <button type="button" class="ant-btn ghost" id="antBack3">Atrás</button>
+          <button type="button" class="ant-btn primary wide" id="antNext3">Continuar</button>
+        </div>
+      </section>
+
+      <!-- PASO 4 -->
+      <section class="ant-step" data-step="4">
+        <h2 tabindex="-1">Revisa y confirma tu turno</h2>
+        <p class="ant-lead">Solo falta un contacto para enviarte el comprobante.</p>
+        <div class="ant-sum" id="antSummary"></div>
+        <div class="ant-row">
+          <div class="ant-field">
+            <label for="antEmail">Correo electrónico</label>
+            <div class="ant-input-wrap">
+              <input class="ant-input" id="antEmail" type="email" autocomplete="email" placeholder="nombre@correo.com" aria-describedby="antEmailHint"/>
+              <span class="ant-ok" id="antEmailOk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            </div>
+            <p class="ant-hint" id="antEmailHint" aria-live="polite"></p>
+          </div>
+          <div class="ant-field">
+            <label for="antTel">Teléfono celular</label>
+            <div class="ant-input-wrap">
+              <input class="ant-input" id="antTel" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="0991234567" aria-describedby="antTelHint"/>
+              <span class="ant-ok" id="antTelOk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            </div>
+            <p class="ant-hint" id="antTelHint" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="ant-actions">
+          <button type="button" class="ant-btn ghost" id="antBack4">Atrás</button>
+          <button type="button" class="ant-btn primary wide" id="antConfirm">Confirmar turno</button>
+        </div>
+      </section>
+
+      <!-- PASO 5: ÉXITO -->
+      <section class="ant-step" data-step="5">
+        <div class="ant-success">
+          <div class="ant-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h2 tabindex="-1">¡Tu turno está confirmado!</h2>
+          <p class="ant-lead" style="margin-bottom:0">Enviamos el comprobante a <b id="antSentTo"></b></p>
+          <div class="ant-code" id="antCode"></div>
+          <p class="ant-hint">Presenta este código y tu cédula en la agencia.</p>
+          <div class="ant-sum" id="antSummary2"></div>
+          <div class="ant-actions">
+            <button type="button" class="ant-btn primary" id="antDownload">Descargar comprobante</button>
+            <button type="button" class="ant-btn ghost" id="antAgain">Agendar otro turno</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+    <p class="ant-note">Prototipo de rediseño con datos simulados. No genera turnos reales.</p>
+  </main>
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+(function () {
+  var root = document.getElementById('antApp');
+  if (!root) { return; }
+  var $ = function (id) { return document.getElementById(id); };
+  var MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  var GEO = {
+    'Pichincha': ['Quito', 'Cayambe', 'Mejía'],
+    'Guayas': ['Guayaquil', 'Daule', 'Durán'],
+    'Azuay': ['Cuenca', 'Gualaceo'],
+    'Manabí': ['Portoviejo', 'Manta'],
+    'Loja': ['Loja', 'Catamayo']
+  };
+  var NIVEL = {
+    alta: { txt: 'Alta disponibilidad', cls: 'alta' },
+    pocas: { txt: 'Pocos turnos', cls: 'pocas' },
+    sin: { txt: 'Sin turnos', cls: 'sin' }
+  };
+  var CEDULA_EJEMPLO = '1712345675'; // válida según el módulo 10, solo para probar
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var S = { step: 1, cedula: '', tramite: '', prov: 'Pichincha', canton: 'Quito', agencia: null, soloTurnos: false,
+            fecha: null, hora: null, franja: 'todo', email: '', tel: '', vy: today.getFullYear(), vm: today.getMonth(), codigo: '' };
+
+  function rnd(n) { var x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fmtFecha(d) { var t = d.toLocaleDateString('es-EC', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); return t.charAt(0).toUpperCase() + t.slice(1); }
+  function showAlert(id, msg) { var a = $(id); if (msg) { a.textContent = msg; a.removeAttribute('hidden'); } else { a.setAttribute('hidden', 'hidden'); a.textContent = ''; } }
+
+  /* ---------- Navegación ---------- */
+  var first = true;
+  function go(n) {
+    S.step = n;
+    var secs = root.querySelectorAll('.ant-step');
+    for (var i = 0; i < secs.length; i++) {
+      secs[i].className = 'ant-step' + (Number(secs[i].getAttribute('data-step')) === n ? ' is-active' : '');
+    }
+    var lis = root.querySelectorAll('#antStepper li');
+    for (var j = 0; j < lis.length; j++) {
+      var s = Number(lis[j].getAttribute('data-s'));
+      lis[j].className = n > 4 || s < n ? 'done' : (s === n ? 'active' : '');
+      var dot = lis[j].querySelector('.ant-dot');
+      dot.innerHTML = (n > 4 || s < n) ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : String(s);
+      if (s === n) { lis[j].setAttribute('aria-current', 'step'); } else { lis[j].removeAttribute('aria-current'); }
+    }
+    showAlert('antAlert2', ''); showAlert('antAlert3', '');
+    if (n === 3) { renderCal(); renderSlots(); $('antAgInfo').textContent = S.agencia.nombre + ' · ' + S.canton + '. Los días en gris no están disponibles.'; }
+    if (n === 4) { renderSummary('antSummary', true); }
+    var h = root.querySelector('.ant-step.is-active h2');
+    if (h) { h.focus({ preventScroll: true }); }
+    if (!first) { root.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    first = false;
+  }
+
+  /* ---------- Paso 1: validación de cédula ecuatoriana ----------
+     Iteración v2, cambio 2: mensajes descriptivos en tiempo real.
+     Reglas: 10 dígitos; provincia 01-24 o 30; tercer dígito < 6; dígito verificador (módulo 10). */
+  function validarCedula(v) {
+    var n = v.length;
+    if (n === 0) { return { ok: false, tipo: 'vacio', msg: 'Escribe los 10 dígitos, sin guiones ni espacios.' }; }
+    if (n >= 2) {
+      var prov = parseInt(v.slice(0, 2), 10);
+      if (!((prov >= 1 && prov <= 24) || prov === 30)) {
+        return { ok: false, tipo: 'error', msg: 'Los dos primeros dígitos (' + v.slice(0, 2) + ') no son un código de provincia válido. Deben estar entre 01 y 24, o ser 30 si naciste en el exterior.' };
+      }
+    }
+    if (n >= 3 && parseInt(v.charAt(2), 10) >= 6) {
+      return { ok: false, tipo: 'error', msg: 'El tercer dígito debe ser menor a 6. Con 6 o más no corresponde a una cédula de persona natural.' };
+    }
+    if (n < 10) {
+      return { ok: false, tipo: 'falta', msg: 'Llevas ' + n + ' de 10 dígitos. Te ' + (10 - n === 1 ? 'falta 1.' : 'faltan ' + (10 - n) + '.') };
+    }
+    var coef = [2, 1, 2, 1, 2, 1, 2, 1, 2], suma = 0, i;
+    for (i = 0; i < 9; i++) {
+      var p = parseInt(v.charAt(i), 10) * coef[i];
+      if (p >= 10) { p -= 9; }
+      suma += p;
+    }
+    var dv = (Math.ceil(suma / 10) * 10 - suma) % 10;
+    if (dv !== parseInt(v.charAt(9), 10)) {
+      return { ok: false, tipo: 'error', msg: 'El último dígito no coincide con el que corresponde a esta cédula. Revisa que no haya un número equivocado.' };
+    }
+    return { ok: true, tipo: 'ok', msg: 'Cédula válida' };
+  }
+  var ced = $('antCedula'), cedTouched = false, cedStripped = false;
+  function renderCedula() {
+    var r = validarCedula(ced.value), h = $('antCedulaHint');
+    var rojo = r.tipo === 'error' || (cedTouched && !r.ok);
+    ced.className = 'ant-input big' + (r.ok ? ' valid' : '');
+    if (rojo) { ced.setAttribute('aria-invalid', 'true'); } else { ced.removeAttribute('aria-invalid'); }
+    $('antCedulaOk').className = 'ant-ok' + (r.ok ? ' show' : '');
+    h.className = 'ant-hint' + (r.ok ? ' ok' : (rojo ? ' bad' : ''));
+    h.textContent = cedStripped ? 'Escribe solo números, sin letras, guiones ni espacios. ' + (r.tipo === 'vacio' ? '' : r.msg) : r.msg;
+    S.cedula = ced.value;
+    return r;
+  }
+  ced.addEventListener('input', function () {
+    var clean = ced.value.replace(/\D/g, '').slice(0, 10);
+    cedStripped = ced.value.replace(/\s/g, '').length > 0 && ced.value.replace(/[\d]/g, '').length > 0;
+    ced.value = clean; renderCedula();
+  });
+  $('antExample').addEventListener('click', function () { cedStripped = false; ced.value = CEDULA_EJEMPLO; renderCedula(); ced.focus(); });
+  $('antNext1').addEventListener('click', function () {
+    cedTouched = true; var r = renderCedula();
+    if (r.ok) { go(2); } else { ced.focus(); }
+  });
+  ced.addEventListener('keydown', function (e) { if (e.key === 'Enter') { $('antNext1').click(); } });
+
+  /* ---------- Paso 2 ---------- */
+  function fillSelect(sel, arr, val) {
+    sel.innerHTML = arr.map(function (x) { return '<option' + (x === val ? ' selected="selected"' : '') + '>' + esc(x) + '</option>'; }).join('');
+  }
+  fillSelect($('antProv'), Object.keys(GEO), S.prov);
+  fillSelect($('antCanton'), GEO[S.prov], S.canton);
+
+  function agencias() {
+    var rot = (S.canton.length + S.prov.length) % 3;
+    var base = [
+      { id: 'matriz', nombre: 'Agencia Matriz', km: '2,4 km' },
+      { id: 'sur', nombre: 'Agencia Sur', km: '7,9 km' },
+      { id: 'norte', nombre: 'Agencia Norte', km: '11,3 km' }
+    ];
+    var lv = ['alta', 'pocas', 'sin'], nn = [86, 9, 0];
+    for (var i = 0; i < 3; i++) { base[i].nivel = lv[(i + rot) % 3]; base[i].n = nn[(i + rot) % 3]; }
+    return base;
+  }
+  function renderAgencies() {
+    var todas = agencias(), box = $('antAgencies');
+    if (S.agencia) {
+      var same = null;
+      for (var k = 0; k < todas.length; k++) { if (todas[k].id === S.agencia.id && todas[k].nivel !== 'sin') { same = todas[k]; } }
+      S.agencia = same;
+    }
+    // Iteración v2, cambio 3: filtro "solo agencias con turnos"
+    var list = S.soloTurnos ? todas.filter(function (a) { return a.nivel !== 'sin'; }) : todas;
+    box.innerHTML = list.map(function (a) {
+      var nv = NIVEL[a.nivel], sel = S.agencia && S.agencia.id === a.id;
+      var sub = a.nivel === 'sin' ? 'Sin cupos en los próximos 60 días' : a.n + ' turnos esta semana';
+      return '<button type="button" role="radio" class="ant-ag" data-id="' + a.id + '" aria-checked="' + (sel ? 'true' : 'false') + '"' + (a.nivel === 'sin' ? ' disabled="disabled"' : '') + '>' +
+        '<span class="ant-light l-' + nv.cls + '"></span>' +
+        '<span class="ant-ag-main"><b>' + a.nombre + '</b><small>' + a.km + ' · ' + sub + '</small></span>' +
+        '<span class="ant-badge b-' + nv.cls + '">' + nv.txt + '</span></button>';
+    }).join('');
+    var btns = box.querySelectorAll('.ant-ag');
+    for (var m = 0; m < btns.length; m++) {
+      btns[m].addEventListener('click', function () {
+        var id = this.getAttribute('data-id');
+        for (var q = 0; q < todas.length; q++) { if (todas[q].id === id) { S.agencia = todas[q]; } }
+        S.fecha = null; S.hora = null; showAlert('antAlert2', '');
+        renderAgencies();
+      });
+    }
+  }
+  $('antSoloTurnos').addEventListener('change', function () { S.soloTurnos = this.checked; renderAgencies(); });
+  $('antTramite').addEventListener('change', function () { S.tramite = this.value; this.removeAttribute('aria-invalid'); showAlert('antAlert2', ''); });
+  $('antProv').addEventListener('change', function () {
+    S.prov = this.value; S.canton = GEO[S.prov][0];
+    fillSelect($('antCanton'), GEO[S.prov], S.canton);
+    S.fecha = null; S.hora = null; renderAgencies();
+  });
+  $('antCanton').addEventListener('change', function () { S.canton = this.value; S.fecha = null; S.hora = null; renderAgencies(); });
+  $('antBack2').addEventListener('click', function () { go(1); });
+  // Iteración v2, cambio 2: validación activa antes de avanzar
+  $('antNext2').addEventListener('click', function () {
+    if (!S.tramite) { $('antTramite').setAttribute('aria-invalid', 'true'); showAlert('antAlert2', 'Elige el tipo de trámite para continuar.'); $('antTramite').focus(); return; }
+    if (!S.agencia) { showAlert('antAlert2', 'Elige una agencia con turnos disponibles (verde o amarillo) para continuar.'); return; }
+    go(3);
+  });
+  renderAgencies();
+
+  /* ---------- Paso 3 ---------- */
+  // Un horario está libre según un valor simulado; el nivel del día se calcula con la cantidad de horarios libres,
+  // así el color del calendario, el texto y los conteos por bloque siempre coinciden.
+  function libreEn(d, m) { return !(rnd(d.getDate() * 97 + m + d.getMonth()) < (S.agencia.nivel === 'pocas' ? 0.7 : 0.25)); }
+  function horarios() { var t = []; for (var m = 8 * 60; m <= 16 * 60 + 30; m += 30) { t.push(m); } return t; }
+  function dayInfo(d) {
+    var wd = d.getDay();
+    if (d <= today || wd === 0 || wd === 6) { return null; }
+    if (rnd(d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate() + S.agencia.id.length * 7) < 0.12) { return null; }
+    var libres = horarios().filter(function (m) { return libreEn(d, m); }).length;
+    if (libres === 0) { return null; }
+    return libres <= 8 ? 'pocas' : 'alta';
+  }
+  function renderCal() {
+    var first = new Date(S.vy, S.vm, 1), startPad = (first.getDay() + 6) % 7, days = new Date(S.vy, S.vm + 1, 0).getDate();
+    $('antMonth').textContent = MESES[S.vm] + ' ' + S.vy;
+    var cur = S.vy * 12 + S.vm, lo = today.getFullYear() * 12 + today.getMonth();
+    $('antPrev').disabled = cur <= lo;
+    $('antNextM').disabled = cur >= lo + 2;
+    var h = ['L', 'M', 'X', 'J', 'V', 'S', 'D'].map(function (w) { return '<div class="ant-wd">' + w + '</div>'; }).join('');
+    for (var i = 0; i < startPad; i++) { h += '<button type="button" class="ant-day blank" disabled="disabled" tabindex="-1"></button>'; }
+    for (var d = 1; d <= days; d++) {
+      var dt = new Date(S.vy, S.vm, d), info = dayInfo(dt);
+      var sel = S.fecha && S.fecha.getTime() === dt.getTime();
+      var txt = info === 'alta' ? ', muchos turnos' : (info === 'pocas' ? ', pocos turnos' : ', no disponible');
+      h += '<button type="button" class="ant-day' + (info ? ' has d-' + info : '') + (sel ? ' sel' : '') + '" data-d="' + d + '"' + (info ? '' : ' disabled="disabled"') + ' aria-label="' + fmtFecha(dt) + txt + '">' + d + '</button>';
+    }
+    var g = $('antGrid'); g.innerHTML = h;
+    var bs = g.querySelectorAll('.ant-day[data-d]');
+    for (var k = 0; k < bs.length; k++) {
+      bs[k].addEventListener('click', function () {
+        S.fecha = new Date(S.vy, S.vm, Number(this.getAttribute('data-d'))); S.hora = null; S.franja = 'todo';
+        showAlert('antAlert3', ''); renderCal(); renderSlots();
+      });
+    }
+  }
+  function libre(m) { return libreEn(S.fecha, m); }
+  // Iteración v2, cambio 3: bloques Mañana/Tarde con conteo, indicador textual y filtro por franja
+  function renderSlots() {
+    var box = $('antSlots');
+    if (!S.fecha) { box.innerHTML = '<div class="ant-empty">Selecciona un día disponible para ver los horarios.</div>'; return; }
+    var times = horarios();
+    var manana = times.filter(function (x) { return x < 720; }), tarde = times.filter(function (x) { return x >= 720; });
+    function cuenta(arr) { return arr.filter(libre).length; }
+    var nivel = dayInfo(S.fecha) || 'alta', total = cuenta(times);
+    var info = '<div class="ant-day-info"><span class="ant-light l-' + nivel + '"></span><span>' + (nivel === 'alta' ? 'Muchos turnos' : 'Pocos turnos') + ' este día: ' + total + ' horarios libres</span></div>';
+    var chips = '<div class="ant-chips" role="group" aria-label="Filtrar por franja horaria">' +
+      [['todo', 'Todo el día'], ['manana', 'Mañana'], ['tarde', 'Tarde']].map(function (c) {
+        return '<button type="button" class="ant-chip" data-f="' + c[0] + '" aria-pressed="' + (S.franja === c[0] ? 'true' : 'false') + '">' + c[1] + '</button>';
+      }).join('') + '</div>';
+    function grp(title, arr, otra) {
+      var n = cuenta(arr), body;
+      if (n === 0) { body = '<p class="ant-slot-none">No quedan horarios en la ' + title.toLowerCase() + '. Prueba con la ' + otra + '.</p>'; }
+      else {
+        body = '<div class="ant-slot-list">' + arr.map(function (mm) {
+          var t = pad(Math.floor(mm / 60)) + ':' + pad(mm % 60);
+          return '<button type="button" class="ant-slot' + (S.hora === t ? ' sel' : '') + '" data-t="' + t + '"' + (libre(mm) ? '' : ' disabled="disabled"') + '>' + t + '</button>';
+        }).join('') + '</div>';
+      }
+      return '<div class="ant-slot-grp"><h3>' + title + ' <small>' + n + ' de ' + arr.length + ' horarios libres</small></h3>' + body + '</div>';
+    }
+    box.innerHTML = '<div class="ant-label">Horarios para el ' + fmtFecha(S.fecha).toLowerCase() + '</div>' + info + chips +
+      (S.franja !== 'tarde' ? grp('Mañana', manana, 'tarde') : '') + (S.franja !== 'manana' ? grp('Tarde', tarde, 'mañana') : '');
+    var cs = box.querySelectorAll('.ant-chip');
+    for (var c = 0; c < cs.length; c++) {
+      cs[c].addEventListener('click', function () { S.franja = this.getAttribute('data-f'); renderSlots(); });
+    }
+    var bs = box.querySelectorAll('.ant-slot');
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].addEventListener('click', function () { S.hora = this.getAttribute('data-t'); showAlert('antAlert3', ''); renderSlots(); });
+    }
+  }
+  $('antPrev').addEventListener('click', function () { S.vm--; if (S.vm < 0) { S.vm = 11; S.vy--; } renderCal(); });
+  $('antNextM').addEventListener('click', function () { S.vm++; if (S.vm > 11) { S.vm = 0; S.vy++; } renderCal(); });
+  $('antBack3').addEventListener('click', function () { go(2); });
+  $('antNext3').addEventListener('click', function () {
+    if (!S.fecha) { showAlert('antAlert3', 'Elige un día disponible en el calendario para continuar.'); return; }
+    if (!S.hora) { showAlert('antAlert3', 'Elige una hora para el ' + fmtFecha(S.fecha).toLowerCase() + ' para continuar.'); return; }
+    go(4);
+  });
+
+  /* ---------- Paso 4 ---------- */
+  function renderSummary(id, editable) {
+    function row(label, val, step) {
+      return '<div class="ant-sum-row"><span>' + label + '</span><b>' + esc(val) + '</b>' + (editable ? '<button type="button" class="ant-link" data-go="' + step + '">Cambiar</button>' : '') + '</div>';
+    }
+    var h = row('Cédula', S.cedula, 1) + row('Trámite', S.tramite, 2) +
+      row('Agencia', S.agencia.nombre + ' — ' + S.canton + ', ' + S.prov, 2) +
+      row('Fecha', fmtFecha(S.fecha), 3) + row('Hora', S.hora, 3);
+    var box = $(id); box.innerHTML = h;
+    var ls = box.querySelectorAll('[data-go]');
+    for (var i = 0; i < ls.length; i++) { ls[i].addEventListener('click', function () { go(Number(this.getAttribute('data-go'))); }); }
+  }
+  // Mensajes descriptivos para correo y teléfono (cambio 2)
+  function checkEmail(v) {
+    if (!v) { return { ok: false, msg: 'Escribe tu correo electrónico.' }; }
+    if (/\s/.test(v)) { return { ok: false, msg: 'El correo no puede tener espacios.' }; }
+    if (v.indexOf('@') < 0) { return { ok: false, msg: 'Falta el símbolo @ en el correo.' }; }
+    var partes = v.split('@');
+    if (!partes[0]) { return { ok: false, msg: 'Falta el nombre antes del @.' }; }
+    if (!partes[1]) { return { ok: false, msg: 'Falta el dominio después del @, por ejemplo gmail.com.' }; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { return { ok: false, msg: 'Revisa el dominio: debe verse como gmail.com o espe.edu.ec.' }; }
+    return { ok: true, msg: 'Correo válido' };
+  }
+  function checkTel(v) {
+    if (!v) { return { ok: false, msg: 'Escribe tu número de celular.' }; }
+    if (v.length >= 2 && v.slice(0, 2) !== '09') { return { ok: false, msg: 'El celular debe empezar con 09.' }; }
+    if (v.length < 10) { return { ok: false, msg: 'Llevas ' + v.length + ' de 10 dígitos. Te ' + (10 - v.length === 1 ? 'falta 1.' : 'faltan ' + (10 - v.length) + '.') }; }
+    return { ok: true, msg: 'Teléfono válido' };
+  }
+  var touched = { email: false, tel: false };
+  function paint(inp, okEl, hintEl, r, show) {
+    var bad = show && !r.ok;
+    inp.className = 'ant-input' + (r.ok ? ' valid' : '');
+    if (bad) { inp.setAttribute('aria-invalid', 'true'); } else { inp.removeAttribute('aria-invalid'); }
+    $(okEl).className = 'ant-ok' + (r.ok ? ' show' : '');
+    var h = $(hintEl);
+    h.className = 'ant-hint' + (r.ok ? ' ok' : (bad ? ' bad' : ''));
+    h.textContent = (r.ok || bad) ? r.msg : '';
+  }
+  function checkStep4(force) {
+    var e = checkEmail($('antEmail').value), t = checkTel($('antTel').value);
+    var showE = force || touched.email, showT = force || touched.tel;
+    paint($('antEmail'), 'antEmailOk', 'antEmailHint', e, showE);
+    paint($('antTel'), 'antTelOk', 'antTelHint', t, showT);
+    S.email = $('antEmail').value; S.tel = $('antTel').value;
+    return { e: e, t: t };
+  }
+  $('antEmail').addEventListener('input', function () { touched.email = this.value.length > 3 || touched.email; checkStep4(false); });
+  $('antEmail').addEventListener('blur', function () { touched.email = true; checkStep4(false); });
+  $('antTel').addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 10); touched.tel = this.value.length > 1 || touched.tel; checkStep4(false); });
+  $('antTel').addEventListener('blur', function () { touched.tel = true; checkStep4(false); });
+  $('antBack4').addEventListener('click', function () { go(3); });
+  $('antConfirm').addEventListener('click', function () {
+    var r = checkStep4(true);
+    if (!r.e.ok) { $('antEmail').focus(); return; }
+    if (!r.t.ok) { $('antTel').focus(); return; }
+    var btn = this; btn.disabled = true; btn.innerHTML = '<span class="spin"></span>Confirmando…';
+    setTimeout(function () {
+      S.codigo = 'ANT-' + (100000 + Math.floor(Math.random() * 899999));
+      $('antCode').textContent = S.codigo;
+      $('antSentTo').textContent = S.email;
+      renderSummary('antSummary2', false);
+      btn.disabled = false; btn.innerHTML = 'Confirmar turno';
+      go(5);
+    }, 900);
+  });
+
+  /* ---------- Paso 5 ---------- */
+  $('antDownload').addEventListener('click', function () {
+    var rows = [['Código', S.codigo], ['Cédula', S.cedula], ['Trámite', S.tramite], ['Agencia', S.agencia.nombre + ' — ' + S.canton + ', ' + S.prov], ['Fecha', fmtFecha(S.fecha)], ['Hora', S.hora], ['Correo', S.email], ['Teléfono', S.tel]];
+    var html = '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"/><title>Comprobante ' + S.codigo + '</title><style>body{font-family:Arial,sans-serif;max-width:560px;margin:40px auto;color:#17233a}h1{background:#003366;color:#fff;padding:18px 22px;border-radius:10px;font-size:20px;margin:0 0 20px}td{padding:10px 8px;border-bottom:1px solid #d9dfe8}td:first-child{color:#475467;width:120px}.c{font-size:28px;font-weight:700;letter-spacing:3px;text-align:center;border:2px dashed #003366;border-radius:10px;padding:14px;margin:20px 0;color:#003366}small{color:#475467}</style></head><body><h1>Agencia Nacional de Tránsito — Comprobante de turno</h1><div class="c">' + S.codigo + '</div><table style="width:100%;border-collapse:collapse">' +
+      rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td><b>' + esc(r[1]) + '</b></td></tr>'; }).join('') +
+      '</table><p><small>Presenta este comprobante y tu cédula en la agencia. Documento de prueba (prototipo).</small></p></body></html>';
+    var blob = new Blob([html], { type: 'text/html' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = 'comprobante-' + S.codigo + '.html'; document.body.appendChild(a); a.click();
+    setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 500);
+  });
+  $('antAgain').addEventListener('click', function () {
+    S.cedula = ''; S.tramite = ''; S.agencia = null; S.fecha = null; S.hora = null; S.email = ''; S.tel = ''; S.franja = 'todo';
+    cedTouched = false; cedStripped = false; touched.email = false; touched.tel = false;
+    ced.value = ''; renderCedula();
+    $('antTramite').value = ''; $('antEmail').value = ''; $('antTel').value = '';
+    checkStep4(false); renderAgencies(); go(1);
+  });
+
+  go(1);
+})();
+
+//]]>
+</script>
+        </div>
+    </t>
+</t>
